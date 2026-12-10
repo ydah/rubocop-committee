@@ -33,6 +33,16 @@ RSpec.describe RuboCop::Cop::Committee::SchemaConformConsistency, :config do
         end
       RUBY
     end
+
+    it "does not register an offense when the request confirmation has `except`" do
+      expect_no_offenses(<<~RUBY)
+        it 'returns unauthorized' do
+          get '/users'
+          assert_request_schema_confirm(except: { headers: ['authorization'] })
+          assert_response_schema_confirm(401)
+        end
+      RUBY
+    end
   end
 
   context "when EnforcedStyle is separate" do
