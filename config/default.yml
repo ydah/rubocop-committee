@@ -9,6 +9,7 @@ Committee:
 Committee/AssertSchemaConformWithoutRequest:
   Description: Check if `assert_*_schema_conform` is called without making an HTTP request.
   Enabled: pending
+  AdditionalRequestMethods: []
   VersionAdded: "<<next>>"
 
 Committee/CoercionWithoutParamsKey:

@@ -38,6 +38,18 @@ it 'conforms to schema' do
 end
 ----
 
+[#additionalrequestmethods_-__get_users__-committeeassertschemaconformwithoutrequest]
+==== AdditionalRequestMethods: ['get_users']
+
+[source,ruby]
+----
+# good
+it 'conforms to schema' do
+  get_users
+  assert_schema_conform(200)
+end
+----
+
 [#committeecoercionwithoutparamskey]
 == Committee/CoercionWithoutParamsKey
 

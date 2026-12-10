@@ -17,6 +17,13 @@ module RuboCop
       #     assert_schema_conform(200)
       #   end
       #
+      # @example AdditionalRequestMethods: ['get_users']
+      #   # good
+      #   it 'conforms to schema' do
+      #     get_users
+      #     assert_schema_conform(200)
+      #   end
+      #
       class AssertSchemaConformWithoutRequest < Base
         MSG = "Call an HTTP request method before asserting schema conformance."
 
@@ -99,9 +106,14 @@ module RuboCop
           send_node.receiver.nil? && request_helper_names.include?(send_node.method_name)
         end
 
-        # Names of methods defined in the file that make an HTTP request.
+        # Names of methods that make an HTTP request: the configured ones and those defined in the file.
         def request_helper_names
-          @request_helper_names ||= processed_source.ast.each_node(:def).filter_map do |def_node|
+          @request_helper_names ||= cop_config.fetch("AdditionalRequestMethods", []).map(&:to_sym) +
+                                    request_helpers_in_file
+        end
+
+        def request_helpers_in_file
+          processed_source.ast.each_node(:def).filter_map do |def_node|
             next unless def_node.each_descendant(:send).any? do |send_node|
               ::RuboCop::Committee::RequestMethod.call?(send_node)
             end
