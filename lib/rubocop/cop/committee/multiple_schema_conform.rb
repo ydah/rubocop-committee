@@ -3,7 +3,10 @@
 module RuboCop
   module Cop
     module Committee
-      # Check for multiple schema conformance assertions within the same request block.
+      # Check for multiple response schema assertions within the same request block.
+      #
+      # `assert_request_schema_confirm` is not checked, because it is combined with
+      # `assert_response_schema_confirm` to pass `except:`.
       #
       # @example
       #   # bad
@@ -19,12 +22,18 @@ module RuboCop
       #     assert_schema_conform(200)
       #   end
       #
+      #   # good
+      #   it 'returns unauthorized' do
+      #     get '/users'
+      #     assert_request_schema_confirm(except: { headers: ['authorization'] })
+      #     assert_response_schema_confirm(401)
+      #   end
+      #
       class MultipleSchemaConform < Base
-        MSG = "Avoid multiple schema conformance assertions in the same request block."
+        MSG = "Avoid validating the response multiple times in the same request block."
 
         ASSERT_METHODS = %i[
           assert_schema_conform
-          assert_request_schema_confirm
           assert_response_schema_confirm
         ].freeze
         EXAMPLE_METHODS = %i[it specify example scenario].freeze

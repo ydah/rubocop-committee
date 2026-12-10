@@ -315,7 +315,10 @@ end
 | -
 |===
 
-Check for multiple schema conformance assertions within the same request block.
+Check for multiple response schema assertions within the same request block.
+
+`assert_request_schema_confirm` is not checked, because it is combined with
+`assert_response_schema_confirm` to pass `except:`.
 
 [#examples-committeemultipleschemaconform]
 === Examples
@@ -333,6 +336,13 @@ end
 it 'returns users' do
   get '/users'
   assert_schema_conform(200)
+end
+
+# good
+it 'returns unauthorized' do
+  get '/users'
+  assert_request_schema_confirm(except: { headers: ['authorization'] })
+  assert_response_schema_confirm(401)
 end
 ----
 
