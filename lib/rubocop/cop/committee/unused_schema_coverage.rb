@@ -25,24 +25,23 @@ module RuboCop
 
         EXAMPLE_GROUP_METHODS = %i[describe context feature].freeze
 
-        # @!method schema_coverage_assignment(node)
-        def_node_search :schema_coverage_assignment, <<~PATTERN
-          (ivasgn :@schema_coverage (send (const (const (const nil? :Committee) :Test) :SchemaCoverage) :new ...))
+        # @!method schema_coverage_assignments(node)
+        def_node_search :schema_coverage_assignments, <<~PATTERN
+          ({ivasgn lvasgn} _ (send (const (const (const {nil? cbase} :Committee) :Test) :SchemaCoverage) :new ...))
         PATTERN
 
-        # @!method schema_coverage_report?(node)
-        def_node_search :schema_coverage_report?, <<~PATTERN
-          (send (ivar :@schema_coverage) {:report :report_flatten})
+        # @!method reported_variables(node)
+        def_node_search :reported_variables, <<~PATTERN
+          (send {({ivar lvar} $_) (send nil? $_)} {:report :report_flatten})
         PATTERN
 
         def on_block(node)
           return unless example_group?(node)
 
-          assignment = schema_coverage_assignment(node).first
-          return unless assignment
-          return if schema_coverage_report?(node)
-
-          add_offense(assignment)
+          reported = reported_variables(node).to_a
+          schema_coverage_assignments(node).each do |assignment|
+            add_offense(assignment) unless reported.include?(assignment.name)
+          end
         end
         alias on_numblock on_block
         alias on_itblock on_block
