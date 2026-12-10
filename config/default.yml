@@ -16,6 +16,11 @@ Committee/DeprecatedOldAssertBehavior:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/MemoizeCommitteeOptions:
+  Description: Check if `committee_options` returns a new hash on every call.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/MultipleSchemaConform:
   Description: Check for multiple schema conformance assertions within the same request block.
   Enabled: pending
