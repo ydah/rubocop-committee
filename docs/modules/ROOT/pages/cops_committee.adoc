@@ -104,6 +104,41 @@ it 'does something' do
 end
 ----
 
+[#committeeignoreerrorwithouterrorhandler]
+== Committee/IgnoreErrorWithoutErrorHandler
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check if `ignore_error` is enabled without `error_handler`.
+
+Without `error_handler`, validation errors are discarded without any record.
+`ignore_error` also has no effect when `raise` is enabled.
+
+[#examples-committeeignoreerrorwithouterrorhandler]
+=== Examples
+
+[source,ruby]
+----
+# bad
+use Committee::Middleware::RequestValidation, schema_path: "docs/openapi.yaml", ignore_error: true
+
+# bad
+use Committee::Middleware::RequestValidation,
+    schema_path: "docs/openapi.yaml", ignore_error: true, raise: true
+
+# good
+use Committee::Middleware::RequestValidation,
+    schema_path: "docs/openapi.yaml", ignore_error: true, error_handler: ->(e, env) { Rails.logger.warn(e) }
+----
+
 [#committeememoizecommitteeoptions]
 == Committee/MemoizeCommitteeOptions
 

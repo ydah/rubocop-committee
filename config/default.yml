@@ -21,6 +21,11 @@ Committee/DynamicExpectedStatus:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/IgnoreErrorWithoutErrorHandler:
+  Description: Check if `ignore_error` is enabled without `error_handler`.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/MemoizeCommitteeOptions:
   Description: Check if `committee_options` returns a new hash on every call.
   Enabled: pending

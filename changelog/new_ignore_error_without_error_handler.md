@@ -1,0 +1,1 @@
+- [#22](https://github.com/ydah/rubocop-committee/pull/22) Add `Committee/IgnoreErrorWithoutErrorHandler` cop to warn when `ignore_error` is enabled without `error_handler`. ([@ydah])
