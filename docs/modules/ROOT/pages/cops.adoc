@@ -13,6 +13,7 @@
 * xref:cops_committee.adoc#committeepreferloadfromfile[Committee/PreferLoadFromFile]
 * xref:cops_committee.adoc#committeeredundantresponsestatusassertions[Committee/RedundantResponseStatusAssertions]
 * xref:cops_committee.adoc#committeeschemaconformconsistency[Committee/SchemaConformConsistency]
+* xref:cops_committee.adoc#committeeschemacoveragelifecycle[Committee/SchemaCoverageLifecycle]
 * xref:cops_committee.adoc#committeeunknownoption[Committee/UnknownOption]
 * xref:cops_committee.adoc#committeeunspecifiedexpectedstatus[Committee/UnspecifiedExpectedStatus]
 * xref:cops_committee.adoc#committeeunusedschemacoverage[Committee/UnusedSchemaCoverage]

@@ -68,6 +68,11 @@ Committee/SchemaConformConsistency:
   EnforcedStyle: combined
   VersionAdded: "<<next>>"
 
+Committee/SchemaCoverageLifecycle:
+  Description: Check if `Committee::Test::SchemaCoverage` is created in a `before(:each)` hook.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/UnknownOption:
   Description: Check for options that committee does not read.
   Enabled: pending

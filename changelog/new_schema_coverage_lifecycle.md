@@ -1,0 +1,1 @@
+- [#24](https://github.com/ydah/rubocop-committee/pull/24) Add `Committee/SchemaCoverageLifecycle` cop to warn when `Committee::Test::SchemaCoverage` is created in a `before(:each)` hook. ([@ydah])
