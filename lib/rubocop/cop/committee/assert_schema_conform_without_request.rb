@@ -32,10 +32,15 @@ module RuboCop
 
         RESTRICT_ON_SEND = ASSERT_METHODS
 
+        def on_new_investigation
+          super
+          @request_helper_names = nil
+        end
+
         def on_send(node) # rubocop:disable InternalAffairs/OnSendWithoutOnCSend
           example_block = example_block_for(node)
           return unless example_block
-          return if request_in_example_block?(example_block)
+          return if request?(example_block)
           return if request_in_subject?(example_block)
           return if request_in_before_hook?(example_block)
 
@@ -45,75 +50,64 @@ module RuboCop
         private
 
         def example_block_for(node)
-          node.each_ancestor(:block).find { |ancestor| example_block?(ancestor) }
-        end
-
-        def example_block?(node)
-          return false unless node.block_type?
-
-          send_node = node.send_node
-          return false unless send_node&.send_type?
-
-          EXAMPLE_METHODS.include?(send_node.method_name)
-        end
-
-        def request_in_example_block?(example_block)
-          example_block.each_descendant(:send).any? { |send_node| request_method?(send_node) }
+          node.each_ancestor(:block).find { |ancestor| block_of?(ancestor, EXAMPLE_METHODS) }
         end
 
         def request_in_subject?(example_block)
-          return false unless subject_called?(example_block)
+          subject_names = group_statements(example_block).flat_map do |statement|
+            next [] unless block_of?(statement, SUBJECT_METHODS) && request?(statement)
 
-          example_group_blocks(example_block).any? do |group_block|
-            group_block.each_descendant(:block).any? do |block|
-              subject_definition_with_request?(block)
-            end
+            name = statement.send_node.first_argument
+            name&.sym_type? ? [:subject, name.value] : [:subject]
+          end
+
+          example_block.each_descendant(:send).any? do |send_node|
+            send_node.receiver.nil? && subject_names.include?(send_node.method_name)
           end
         end
 
         def request_in_before_hook?(example_block)
-          example_group_blocks(example_block).any? do |group_block|
-            group_block.each_descendant(:block).any? do |block|
-              before_hook_with_request?(block)
-            end
+          group_statements(example_block).any? do |statement|
+            block_of?(statement, BEFORE_HOOK_METHODS) && request?(statement)
           end
         end
 
-        def subject_called?(example_block)
-          example_block.each_descendant(:send).any? do |send_node|
-            send_node.receiver.nil? && SUBJECT_METHODS.include?(send_node.method_name)
+        # Returns the statements directly in the example groups enclosing the example.
+        def group_statements(example_block)
+          example_block.each_ancestor(:block).flat_map do |ancestor|
+            next [] unless block_of?(ancestor, EXAMPLE_GROUP_METHODS)
+
+            body = ancestor.body
+            body&.begin_type? ? body.children : [body].compact
           end
         end
 
-        def subject_definition_with_request?(block)
-          send_node = block.send_node
-          return false unless send_node&.send_type?
-          return false unless SUBJECT_METHODS.include?(send_node.method_name)
+        def block_of?(node, method_names)
+          return false unless node.block_type?
 
-          block.each_descendant(:send).any? { |send_node| request_method?(send_node) }
-        end
-
-        def before_hook_with_request?(block)
-          send_node = block.send_node
-          return false unless send_node&.send_type?
-          return false unless BEFORE_HOOK_METHODS.include?(send_node.method_name)
-
-          block.each_descendant(:send).any? { |send_node| request_method?(send_node) }
-        end
-
-        def example_group_blocks(example_block)
-          example_block.each_ancestor(:block).select { |ancestor| example_group_block?(ancestor) }
-        end
-
-        def example_group_block?(node)
           send_node = node.send_node
-          return false unless send_node&.send_type?
-
-          EXAMPLE_GROUP_METHODS.include?(send_node.method_name)
+          send_node.send_type? && method_names.include?(send_node.method_name)
         end
 
-        def request_method?(send_node)
-          ::RuboCop::Committee::RequestMethod.call?(send_node)
+        def request?(node)
+          node.each_descendant(:send).any? do |send_node|
+            ::RuboCop::Committee::RequestMethod.call?(send_node) || request_helper_call?(send_node)
+          end
+        end
+
+        def request_helper_call?(send_node)
+          send_node.receiver.nil? && request_helper_names.include?(send_node.method_name)
+        end
+
+        # Names of methods defined in the file that make an HTTP request.
+        def request_helper_names
+          @request_helper_names ||= processed_source.ast.each_node(:def).filter_map do |def_node|
+            next unless def_node.each_descendant(:send).any? do |send_node|
+              ::RuboCop::Committee::RequestMethod.call?(send_node)
+            end
+
+            def_node.method_name
+          end
         end
       end
     end
