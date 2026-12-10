@@ -128,4 +128,15 @@ RSpec.describe RuboCop::Cop::Committee::RedundantResponseStatusAssertions, :conf
       end
     RUBY
   end
+
+  it "does not register an offense for a status assertion of another request" do
+    expect_no_offenses(<<~RUBY)
+      it 'does something' do
+        get '/users'
+        expect(response).to have_http_status(200)
+        get '/users/1'
+        assert_schema_conform(200)
+      end
+    RUBY
+  end
 end
