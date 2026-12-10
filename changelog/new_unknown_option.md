@@ -1,0 +1,1 @@
+- [#20](https://github.com/ydah/rubocop-committee/pull/20) Add `Committee/UnknownOption` cop to warn when committee options contain keys that committee does not read. ([@ydah])
