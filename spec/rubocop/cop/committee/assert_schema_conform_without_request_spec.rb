@@ -130,4 +130,27 @@ RSpec.describe RuboCop::Cop::Committee::AssertSchemaConformWithoutRequest, :conf
       end
     RUBY
   end
+
+  context "with `AdditionalRequestMethods`" do
+    let(:cop_config) { { "AdditionalRequestMethods" => ["get_users"] } }
+
+    it "does not register an offense when a configured method is called" do
+      expect_no_offenses(<<~RUBY)
+        it 'conforms to schema' do
+          get_users
+          assert_schema_conform(200)
+        end
+      RUBY
+    end
+
+    it "registers an offense when a configured method is not called" do
+      expect_offense(<<~RUBY)
+        it 'conforms to schema' do
+          get_posts
+          assert_schema_conform(200)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^ Call an HTTP request method before asserting schema conformance.
+        end
+      RUBY
+    end
+  end
 end
