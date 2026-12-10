@@ -1,0 +1,1 @@
+- [#23](https://github.com/ydah/rubocop-committee/pull/23) Add `Committee/CoercionWithoutParamsKey` cop to warn when coercion is enabled without `params_key` in a Rails application. ([@ydah])

@@ -11,6 +11,11 @@ Committee/AssertSchemaConformWithoutRequest:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/CoercionWithoutParamsKey:
+  Description: Check if coercion is enabled without `params_key` in a Rails application.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/DeprecatedOldAssertBehavior:
   Description: Check if `committee_options` enables deprecated `old_assert_behavior`.
   Enabled: pending
