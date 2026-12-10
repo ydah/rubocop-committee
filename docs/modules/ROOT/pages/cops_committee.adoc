@@ -173,6 +173,40 @@ it 'returns users' do
 end
 ----
 
+[#committeeoptionignoredwithschema]
+== Committee/OptionIgnoredWithSchema
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check for options that are ignored when `schema` is given.
+
+Committee does not read `schema_path` and `strict_reference_validation`
+when `schema` is given. Pass `parser_options` to the schema loader instead.
+
+[#examples-committeeoptionignoredwithschema]
+=== Examples
+
+[source,ruby]
+----
+# bad
+use Committee::Middleware::RequestValidation,
+    schema: Committee::Drivers.load_from_file("docs/openapi.yaml"),
+    strict_reference_validation: true
+
+# good
+use Committee::Middleware::RequestValidation,
+    schema: Committee::Drivers.load_from_file("docs/openapi.yaml",
+                                              parser_options: { strict_reference_validation: true })
+----
+
 [#committeepreferloadfromfile]
 == Committee/PreferLoadFromFile
 
