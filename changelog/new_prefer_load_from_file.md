@@ -1,0 +1,1 @@
+- [#17](https://github.com/ydah/rubocop-committee/pull/17) Add `Committee/PreferLoadFromFile` cop to prefer `Committee::Drivers.load_from_file` that caches the parsed schema across examples. ([@ydah])
