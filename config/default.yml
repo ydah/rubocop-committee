@@ -52,6 +52,11 @@ Committee/MultipleSchemaConform:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/OldAssertBehavior:
+  Description: Check if `old_assert_behavior` is enabled.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/OptionIgnoredWithSchema:
   Description: Check for options that are ignored when `schema` is given.
   Enabled: pending

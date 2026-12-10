@@ -4,30 +4,6 @@ RSpec.describe RuboCop::Cop::Committee::DeprecatedOption, :config do
   let(:cop_config) { { "RequireStrictReferenceValidation" => require_strict_reference_validation } }
   let(:require_strict_reference_validation) { false }
 
-  it "registers an offense when `old_assert_behavior: true` is set" do
-    expect_offense(<<~RUBY)
-      def committee_options
-        @committee_options ||= { schema_path: "schema.yaml", old_assert_behavior: true }
-                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^ Do not enable deprecated `old_assert_behavior`.
-      end
-    RUBY
-  end
-
-  it "registers an offense when `old_assert_behavior: true` is set in `let`" do
-    expect_offense(<<~RUBY)
-      let(:committee_options) { { schema_path: "schema.yaml", old_assert_behavior: true } }
-                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^ Do not enable deprecated `old_assert_behavior`.
-    RUBY
-  end
-
-  it "does not register an offense when `old_assert_behavior` is false" do
-    expect_no_offenses(<<~RUBY)
-      def committee_options
-        { schema_path: "schema.yaml", old_assert_behavior: false }
-      end
-    RUBY
-  end
-
   it "registers an offense and autocorrects `parameter_overwite_by_rails_rule` in middleware options" do
     expect_offense(<<~RUBY)
       use Committee::Middleware::RequestValidation, schema_path: "schema.yaml", parameter_overwite_by_rails_rule: false

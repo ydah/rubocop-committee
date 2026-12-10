@@ -97,16 +97,6 @@ changes to `true` in committee 6.0.
 [source,ruby]
 ----
 # bad
-def committee_options
-  @committee_options ||= { schema_path: "schema.yaml", old_assert_behavior: true }
-end
-
-# good
-def committee_options
-  @committee_options ||= { schema_path: "schema.yaml" }
-end
-
-# bad
 use Committee::Middleware::RequestValidation, schema_path: "schema.yaml", parameter_overwite_by_rails_rule: false
 
 # good
@@ -343,6 +333,44 @@ it 'returns unauthorized' do
   get '/users'
   assert_request_schema_confirm(except: { headers: ['authorization'] })
   assert_response_schema_confirm(401)
+end
+----
+
+[#committeeoldassertbehavior]
+== Committee/OldAssertBehavior
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check if `old_assert_behavior` is enabled.
+
+With `old_assert_behavior: true`, `assert_schema_conform` validates only the response.
+
+[#examples-committeeoldassertbehavior]
+=== Examples
+
+[source,ruby]
+----
+# bad
+def committee_options
+  @committee_options ||= { schema_path: "schema.yaml", old_assert_behavior: true }
+end
+
+# bad
+before do
+  @committee_options[:old_assert_behavior] = true
+end
+
+# good
+def committee_options
+  @committee_options ||= { schema_path: "schema.yaml" }
 end
 ----
 
