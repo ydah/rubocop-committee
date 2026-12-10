@@ -6,6 +6,7 @@
 * xref:cops_committee.adoc#committeecoercionwithoutparamskey[Committee/CoercionWithoutParamsKey]
 * xref:cops_committee.adoc#committeedeprecatedoldassertbehavior[Committee/DeprecatedOldAssertBehavior]
 * xref:cops_committee.adoc#committeedynamicexpectedstatus[Committee/DynamicExpectedStatus]
+* xref:cops_committee.adoc#committeeexpectedstatustype[Committee/ExpectedStatusType]
 * xref:cops_committee.adoc#committeeignoreerrorwithouterrorhandler[Committee/IgnoreErrorWithoutErrorHandler]
 * xref:cops_committee.adoc#committeememoizecommitteeoptions[Committee/MemoizeCommitteeOptions]
 * xref:cops_committee.adoc#committeemultipleschemaconform[Committee/MultipleSchemaConform]
