@@ -72,35 +72,68 @@ config.middleware.use Committee::Middleware::RequestValidation,
                       params_key: "action_dispatch.request.request_parameters"
 ----
 
-[#committeedeprecatedoldassertbehavior]
-== Committee/DeprecatedOldAssertBehavior
+[#committeedeprecatedoption]
+== Committee/DeprecatedOption
 
 |===
 | Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
 
 | Enabled
 | Yes
-| No
+| Always
 | -
 | -
 |===
 
-Check if `committee_options` enables deprecated `old_assert_behavior`.
+Check for deprecated committee options.
 
-[#examples-committeedeprecatedoldassertbehavior]
+When `RequireStrictReferenceValidation` is enabled, this cop also requires
+`strict_reference_validation` to be set explicitly, because its default
+changes to `true` in committee 6.0.
+
+[#examples-committeedeprecatedoption]
 === Examples
 
 [source,ruby]
 ----
 # bad
 def committee_options
-  { schema_path: "schema.yaml", old_assert_behavior: true }
+  @committee_options ||= { schema_path: "schema.yaml", old_assert_behavior: true }
 end
 
 # good
 def committee_options
-  { schema_path: "schema.yaml", old_assert_behavior: false }
+  @committee_options ||= { schema_path: "schema.yaml" }
 end
+
+# bad
+use Committee::Middleware::RequestValidation, schema_path: "schema.yaml", parameter_overwite_by_rails_rule: false
+
+# good
+use Committee::Middleware::RequestValidation, schema_path: "schema.yaml", parameter_overwrite_by_rails_rule: false
+----
+
+[#requirestrictreferencevalidation_-false-_default_-committeedeprecatedoption]
+==== RequireStrictReferenceValidation: false (default)
+
+[source,ruby]
+----
+# good
+use Committee::Middleware::RequestValidation, schema_path: "schema.yaml"
+----
+
+[#requirestrictreferencevalidation_-true-committeedeprecatedoption]
+==== RequireStrictReferenceValidation: true
+
+[source,ruby]
+----
+# bad
+use Committee::Middleware::RequestValidation, schema_path: "schema.yaml"
+Committee::Drivers.load_from_file("schema.yaml")
+
+# good
+use Committee::Middleware::RequestValidation, schema_path: "schema.yaml", strict_reference_validation: true
+Committee::Drivers.load_from_file("schema.yaml", parser_options: { strict_reference_validation: true })
 ----
 
 [#committeedynamicexpectedstatus]
