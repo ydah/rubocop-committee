@@ -26,4 +26,16 @@ RSpec.describe RuboCop::Cop::Committee::DynamicExpectedStatus, :config do
       assert_schema_conform
     RUBY
   end
+
+  it "does not register an offense when passing `status` of another object" do
+    expect_no_offenses(<<~RUBY)
+      assert_schema_conform(kase.status)
+    RUBY
+  end
+
+  it "does not register an offense when passing `status` defined with `let`" do
+    expect_no_offenses(<<~RUBY)
+      assert_schema_conform(status)
+    RUBY
+  end
 end
