@@ -6,6 +6,9 @@ module RuboCop
       # Prefer `assert_schema_conform` when request and response schema confirmations
       # are both asserted in the same example.
       #
+      # `assert_request_schema_confirm` with arguments such as `except:` is allowed
+      # in the `combined` style, because `assert_schema_conform` does not accept them.
+      #
       # @example EnforcedStyle: combined (default)
       #   # bad
       #   it 'returns users' do
@@ -18,6 +21,13 @@ module RuboCop
       #   it 'returns users' do
       #     get '/users'
       #     assert_schema_conform(200)
+      #   end
+      #
+      #   # good
+      #   it 'returns unauthorized' do
+      #     get '/users'
+      #     assert_request_schema_confirm(except: { headers: ['authorization'] })
+      #     assert_response_schema_confirm(401)
       #   end
       #
       # @example EnforcedStyle: separate
@@ -97,7 +107,7 @@ module RuboCop
           example_block.each_descendant(:send).each do |send_node|
             next unless send_node.receiver.nil?
 
-            has_request ||= send_node.method?(REQUEST_METHOD)
+            has_request ||= send_node.method?(REQUEST_METHOD) && !send_node.arguments?
             has_response ||= send_node.method?(RESPONSE_METHOD)
             return true if has_request && has_response
           end
@@ -106,6 +116,8 @@ module RuboCop
         end
 
         def request_or_response?(node)
+          return false if node.method?(REQUEST_METHOD) && node.arguments?
+
           node.receiver.nil? && [REQUEST_METHOD, RESPONSE_METHOD].include?(node.method_name)
         end
 

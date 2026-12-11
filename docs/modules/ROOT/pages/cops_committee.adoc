@@ -488,6 +488,9 @@ end
 Prefer `assert_schema_conform` when request and response schema confirmations
 are both asserted in the same example.
 
+`assert_request_schema_confirm` with arguments such as `except:` is allowed
+in the `combined` style, because `assert_schema_conform` does not accept them.
+
 [#examples-committeeschemaconformconsistency]
 === Examples
 
@@ -507,6 +510,13 @@ end
 it 'returns users' do
   get '/users'
   assert_schema_conform(200)
+end
+
+# good
+it 'returns unauthorized' do
+  get '/users'
+  assert_request_schema_confirm(except: { headers: ['authorization'] })
+  assert_response_schema_confirm(401)
 end
 ----
 
