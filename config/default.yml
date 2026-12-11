@@ -48,7 +48,7 @@ Committee/MemoizeCommitteeOptions:
   VersionAdded: "<<next>>"
 
 Committee/MultipleSchemaConform:
-  Description: Check for multiple schema conformance assertions within the same request block.
+  Description: Check for multiple response schema assertions within the same request block.
   Enabled: pending
   VersionAdded: "<<next>>"
 
