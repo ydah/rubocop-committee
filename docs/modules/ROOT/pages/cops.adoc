@@ -4,7 +4,7 @@
 
 * xref:cops_committee.adoc#committeeassertschemaconformwithoutrequest[Committee/AssertSchemaConformWithoutRequest]
 * xref:cops_committee.adoc#committeecoercionwithoutparamskey[Committee/CoercionWithoutParamsKey]
-* xref:cops_committee.adoc#committeedeprecatedoldassertbehavior[Committee/DeprecatedOldAssertBehavior]
+* xref:cops_committee.adoc#committeedeprecatedoption[Committee/DeprecatedOption]
 * xref:cops_committee.adoc#committeedynamicexpectedstatus[Committee/DynamicExpectedStatus]
 * xref:cops_committee.adoc#committeeexceptparameterkey[Committee/ExceptParameterKey]
 * xref:cops_committee.adoc#committeeexpectedstatustype[Committee/ExpectedStatusType]

@@ -1,0 +1,1 @@
+- [#27](https://github.com/ydah/rubocop-committee/pull/27) Add `Committee/DeprecatedOption` cop to warn when deprecated committee options are used. ([@ydah])

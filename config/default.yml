@@ -16,9 +16,10 @@ Committee/CoercionWithoutParamsKey:
   Enabled: pending
   VersionAdded: "<<next>>"
 
-Committee/DeprecatedOldAssertBehavior:
-  Description: Check if `committee_options` enables deprecated `old_assert_behavior`.
+Committee/DeprecatedOption:
+  Description: Check for deprecated committee options.
   Enabled: pending
+  RequireStrictReferenceValidation: false
   VersionAdded: "<<next>>"
 
 Committee/DynamicExpectedStatus:
