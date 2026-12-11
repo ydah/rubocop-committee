@@ -38,6 +38,15 @@ RSpec.describe RuboCop::Cop::Committee::UnknownOption, :config do
       RUBY
     end
 
+    it "registers an offense for a middleware added with `insert_before` or `insert_after`" do
+      expect_offense(<<~RUBY)
+        config.middleware.insert_before 0, Committee::Middleware::RequestValidation, raise_error: true
+                                                                                     ^^^^^^^^^^^ `raise_error` is not a known committee option. Did you mean `raise`?
+        config.middleware.insert_after Rack::Head, Committee::Middleware::RequestValidation, raise_error: true
+                                                                                             ^^^^^^^^^^^ `raise_error` is not a known committee option. Did you mean `raise`?
+      RUBY
+    end
+
     it "does not register an offense for other middlewares" do
       expect_no_offenses(<<~RUBY)
         use Rack::Attack, raise_error: true
