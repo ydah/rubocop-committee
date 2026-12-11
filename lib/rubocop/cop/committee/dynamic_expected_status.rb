@@ -26,7 +26,7 @@ module RuboCop
 
         # @!method response_status?(node)
         def_node_matcher :response_status?, <<~PATTERN
-          (send _ :status)
+          (send (send nil? {:response :last_response}) :status)
         PATTERN
 
         def on_send(node) # rubocop:disable InternalAffairs/OnSendWithoutOnCSend
