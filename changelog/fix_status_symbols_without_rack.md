@@ -1,0 +1,1 @@
+- [#44](https://github.com/ydah/rubocop-committee/pull/44) Fix `Committee/RedundantResponseStatusAssertions` to resolve status symbols without Rack and to accept `:unprocessable_entity` and other names that Rack 3.1 removed. ([@ydah])
