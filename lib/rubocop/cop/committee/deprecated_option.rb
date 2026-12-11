@@ -11,16 +11,6 @@ module RuboCop
       #
       # @example
       #   # bad
-      #   def committee_options
-      #     @committee_options ||= { schema_path: "schema.yaml", old_assert_behavior: true }
-      #   end
-      #
-      #   # good
-      #   def committee_options
-      #     @committee_options ||= { schema_path: "schema.yaml" }
-      #   end
-      #
-      #   # bad
       #   use Committee::Middleware::RequestValidation, schema_path: "schema.yaml", parameter_overwite_by_rails_rule: false
       #
       #   # good
@@ -42,7 +32,6 @@ module RuboCop
       class DeprecatedOption < Base
         extend AutoCorrector
 
-        MSG_OLD_ASSERT_BEHAVIOR = "Do not enable deprecated `old_assert_behavior`."
         MSG_RENAMED = "`%<old>s` is deprecated. Use `%<new>s` instead."
         MSG_STRICT_REFERENCE_VALIDATION = "Set `strict_reference_validation` explicitly. " \
                                           "Its default changes to `true` in committee 6.0."
@@ -70,18 +59,12 @@ module RuboCop
 
         def on_def(node)
           options = RuboCop::Committee::OptionsHash.test(node)
-          return unless options
-
-          check_options(options)
-          check_old_assert_behavior(options)
+          check_options(options) if options
         end
 
         def on_block(node)
           options = RuboCop::Committee::OptionsHash.test(node)
-          return unless options
-
-          check_options(options)
-          check_old_assert_behavior(options)
+          check_options(options) if options
         end
         alias on_numblock on_block
         alias on_itblock on_block
@@ -106,11 +89,6 @@ module RuboCop
               corrector.replace(pair.key, pair.key.source.sub(old_name.to_s, new_name.to_s))
             end
           end
-        end
-
-        def check_old_assert_behavior(options)
-          pair = RuboCop::Committee::OptionsHash.find_pair(options, :old_assert_behavior)
-          add_offense(pair, message: MSG_OLD_ASSERT_BEHAVIOR) if pair&.value&.true_type?
         end
 
         def check_schema_loader(node)

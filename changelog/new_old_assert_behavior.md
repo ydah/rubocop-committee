@@ -1,0 +1,1 @@
+- [#33](https://github.com/ydah/rubocop-committee/pull/33) Add `Committee/OldAssertBehavior` cop to warn when `old_assert_behavior` is enabled. ([@ydah])
