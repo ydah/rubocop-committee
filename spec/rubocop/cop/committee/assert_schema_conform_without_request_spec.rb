@@ -118,15 +118,75 @@ RSpec.describe RuboCop::Cop::Committee::AssertSchemaConformWithoutRequest, :conf
     RUBY
   end
 
-  it "registers an offense when a named subject is not called" do
-    expect_offense(<<~RUBY)
+  it "does not register an offense when a subject is called in a before hook" do
+    expect_no_offenses(<<~RUBY)
       RSpec.describe 'Users API' do
-        subject(:get_users) { get '/users' }
+        subject { get '/users' }
+
+        before { subject }
 
         it 'conforms to schema' do
           assert_schema_conform(200)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^ Call an HTTP request method before asserting schema conformance.
         end
+      end
+    RUBY
+  end
+
+  it "does not register an offense when a request is made in `let!`" do
+    expect_no_offenses(<<~RUBY)
+      RSpec.describe 'Users API' do
+        let!(:users) { get '/users' }
+
+        it 'conforms to schema' do
+          assert_schema_conform(200)
+        end
+      end
+    RUBY
+  end
+
+  it "does not register an offense when a request defined in `let` is called" do
+    expect_no_offenses(<<~RUBY)
+      RSpec.describe 'Users API' do
+        let(:get_users) { get '/users' }
+
+        it 'conforms to schema' do
+          get_users
+          assert_schema_conform(200)
+        end
+      end
+    RUBY
+  end
+
+  it "does not register an offense when a request is made in an around hook" do
+    expect_no_offenses(<<~RUBY)
+      RSpec.describe 'Users API' do
+        around do |example|
+          get '/users'
+          example.run
+        end
+
+        it 'conforms to schema' do
+          assert_schema_conform(200)
+        end
+      end
+    RUBY
+  end
+
+  it "does not register an offense in shared examples" do
+    expect_no_offenses(<<~RUBY)
+      RSpec.shared_examples 'a valid response' do
+        it 'conforms to schema' do
+          assert_schema_conform(200)
+        end
+      end
+    RUBY
+  end
+
+  it "does not register an offense when a request is made with Rails `process`" do
+    expect_no_offenses(<<~RUBY)
+      it 'conforms to schema' do
+        process :get, '/users'
+        assert_schema_conform(200)
       end
     RUBY
   end

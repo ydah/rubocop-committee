@@ -34,8 +34,7 @@ module RuboCop
         ].freeze
         EXAMPLE_METHODS = %i[it specify example scenario].freeze
         EXAMPLE_GROUP_METHODS = %i[describe context feature].freeze
-        SUBJECT_METHODS = %i[subject subject!].freeze
-        BEFORE_HOOK_METHODS = %i[before].freeze
+        SHARED_GROUP_METHODS = %i[shared_examples shared_examples_for shared_context].freeze
 
         RESTRICT_ON_SEND = ASSERT_METHODS
 
@@ -47,9 +46,9 @@ module RuboCop
         def on_send(node) # rubocop:disable InternalAffairs/OnSendWithoutOnCSend
           example_block = example_block_for(node)
           return unless example_block
+          return if in_shared_group?(example_block)
           return if request?(example_block)
-          return if request_in_subject?(example_block)
-          return if request_in_before_hook?(example_block)
+          return if request_in_group?(example_block)
 
           add_offense(node)
         end
@@ -60,22 +59,15 @@ module RuboCop
           node.each_ancestor(:block).find { |ancestor| block_of?(ancestor, EXAMPLE_METHODS) }
         end
 
-        def request_in_subject?(example_block)
-          subject_names = group_statements(example_block).flat_map do |statement|
-            next [] unless block_of?(statement, SUBJECT_METHODS) && request?(statement)
-
-            name = statement.send_node.first_argument
-            name&.sym_type? ? [:subject, name.value] : [:subject]
-          end
-
-          example_block.each_descendant(:send).any? do |send_node|
-            send_node.receiver.nil? && subject_names.include?(send_node.method_name)
-          end
+        # The request may be made by the example group that includes the shared group.
+        def in_shared_group?(example_block)
+          example_block.each_ancestor(:block).any? { |ancestor| block_of?(ancestor, SHARED_GROUP_METHODS) }
         end
 
-        def request_in_before_hook?(example_block)
+        # A request in `subject`, `let`, `let!`, a hook or a helper method may run before the assertion.
+        def request_in_group?(example_block)
           group_statements(example_block).any? do |statement|
-            block_of?(statement, BEFORE_HOOK_METHODS) && request?(statement)
+            !block_of?(statement, EXAMPLE_GROUP_METHODS + EXAMPLE_METHODS) && request?(statement)
           end
         end
 
