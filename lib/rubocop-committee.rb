@@ -7,6 +7,7 @@ require_relative "rubocop/committee/plugin"
 
 require_relative "rubocop/committee/options_hash"
 require_relative "rubocop/committee/request_method"
+require_relative "rubocop/committee/request_segment"
 require_relative "rubocop/committee/status_code"
 require_relative "rubocop/cop/committee/assert_schema_conform_without_request"
 require_relative "rubocop/cop/committee/coercion_without_params_key"

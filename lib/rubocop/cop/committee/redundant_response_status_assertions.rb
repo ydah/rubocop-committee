@@ -53,7 +53,7 @@ module RuboCop
           expected_status = RuboCop::Committee::StatusCode.value(node.first_argument)
           return unless expected_status
 
-          node.parent&.each_child_node(:send) do |statement|
+          RuboCop::Committee::RequestSegment.statements(node).each do |statement|
             status = status_assertion(statement)
             next unless status && RuboCop::Committee::StatusCode.value(status) == expected_status
 

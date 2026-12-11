@@ -1,0 +1,1 @@
+- [#32](https://github.com/ydah/rubocop-committee/pull/32) Fix `Committee/UnspecifiedExpectedStatus` and `Committee/RedundantResponseStatusAssertions` to use only status assertions of the same request. ([@ydah])

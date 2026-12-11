@@ -78,4 +78,41 @@ RSpec.describe RuboCop::Cop::Committee::UnspecifiedExpectedStatus, :config do
       end
     RUBY
   end
+
+  it "autocorrects with `have_http_status` of the same request" do
+    expect_offense(<<~RUBY)
+      it 'creates a user' do
+        get '/users'
+        expect(response).to have_http_status(200)
+        post '/users'
+        expect(response).to have_http_status(201)
+        assert_schema_conform
+        ^^^^^^^^^^^^^^^^^^^^^ Specify the HTTP status code of the expected response as an argument.
+      end
+    RUBY
+
+    expect_correction(<<~RUBY)
+      it 'creates a user' do
+        get '/users'
+        expect(response).to have_http_status(200)
+        post '/users'
+        expect(response).to have_http_status(201)
+        assert_schema_conform(201)
+      end
+    RUBY
+  end
+
+  it "does not autocorrect with `have_http_status` of another request" do
+    expect_offense(<<~RUBY)
+      it 'creates a user' do
+        get '/users'
+        expect(response).to have_http_status(200)
+        post '/users'
+        assert_schema_conform
+        ^^^^^^^^^^^^^^^^^^^^^ Specify the HTTP status code of the expected response as an argument.
+      end
+    RUBY
+
+    expect_no_corrections
+  end
 end

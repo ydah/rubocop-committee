@@ -34,8 +34,10 @@ module RuboCop
         def on_send(node) # rubocop:disable InternalAffairs/OnSendWithoutOnCSend
           return if node.arguments?
 
-          have_http_status(node.parent) do |status|
-            return autocorrect(node, status)
+          RuboCop::Committee::RequestSegment.statements(node).each do |statement|
+            have_http_status(statement) do |status|
+              return autocorrect(node, status)
+            end
           end
 
           add_offense(node)
