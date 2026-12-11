@@ -53,6 +53,11 @@ Committee/SchemaConformConsistency:
   EnforcedStyle: combined
   VersionAdded: "<<next>>"
 
+Committee/UnknownOption:
+  Description: Check for options that committee does not read.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/UnspecifiedExpectedStatus:
   Description: |
     Check if the status code is specified as an argument to the method of the Committee

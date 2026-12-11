@@ -308,6 +308,46 @@ it 'returns users' do
 end
 ----
 
+[#committeeunknownoption]
+== Committee/UnknownOption
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check for options that committee does not read.
+
+Committee silently ignores unknown keys and string keys.
+Test helpers also ignore middleware-only options such as `raise`.
+
+[#examples-committeeunknownoption]
+=== Examples
+
+[source,ruby]
+----
+# bad
+use Committee::Middleware::RequestValidation, schema_path: "docs/openapi.yaml", raise_error: true
+
+# good
+use Committee::Middleware::RequestValidation, schema_path: "docs/openapi.yaml", raise: true
+
+# bad
+def committee_options
+  @committee_options ||= { "schema_path" => "docs/openapi.yaml", raise: true }
+end
+
+# good
+def committee_options
+  @committee_options ||= { schema_path: "docs/openapi.yaml" }
+end
+----
+
 [#committeeunspecifiedexpectedstatus]
 == Committee/UnspecifiedExpectedStatus
 
