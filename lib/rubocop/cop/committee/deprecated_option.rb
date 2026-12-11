@@ -9,6 +9,10 @@ module RuboCop
       # `strict_reference_validation` to be set explicitly, because its default
       # changes to `true` in committee 6.0.
       #
+      # @safety
+      #   Autocorrection is unsafe because committee 5.2.0 and earlier read only
+      #   `parameter_overwite_by_rails_rule`, and ignore `parameter_overwrite_by_rails_rule`.
+      #
       # @example
       #   # bad
       #   use Committee::Middleware::RequestValidation, schema_path: "schema.yaml", parameter_overwite_by_rails_rule: false

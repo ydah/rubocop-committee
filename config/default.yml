@@ -21,6 +21,7 @@ Committee/DeprecatedOption:
   Description: Check for deprecated committee options.
   Enabled: pending
   RequireStrictReferenceValidation: false
+  SafeAutoCorrect: false
   VersionAdded: "<<next>>"
 
 Committee/DynamicExpectedStatus:
