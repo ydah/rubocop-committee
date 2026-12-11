@@ -73,6 +73,24 @@ RSpec.describe RuboCop::Cop::Committee::RedundantResponseStatusAssertions, :conf
     RUBY
   end
 
+  it "registers an offense and autocorrects when using `have_http_status` with an obsolete Rack symbol" do
+    expect_offense(<<~RUBY)
+      it 'does something' do
+        subject
+        expect(response).to have_http_status(:unprocessable_entity)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Remove redundant HTTP response status code validation.
+        assert_schema_conform(422)
+      end
+    RUBY
+
+    expect_correction(<<~RUBY)
+      it 'does something' do
+        subject
+        assert_schema_conform(422)
+      end
+    RUBY
+  end
+
   it "registers an offense and autocorrects when using `eq` with `response.status`" do
     expect_offense(<<~RUBY)
       it 'does something' do
