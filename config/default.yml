@@ -26,6 +26,11 @@ Committee/DynamicExpectedStatus:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/ExceptParameterKey:
+  Description: Check if the keys of `except` are `:headers`, `:query` or `:body`.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/ExpectedStatusType:
   Description: Check if the expected HTTP status code is passed as an integer.
   Enabled: pending

@@ -1,0 +1,1 @@
+- [#26](https://github.com/ydah/rubocop-committee/pull/26) Add `Committee/ExceptParameterKey` cop to warn when `except` of `assert_request_schema_confirm` has keys other than `:headers`, `:query` or `:body`. ([@ydah])

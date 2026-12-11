@@ -138,6 +138,36 @@ it 'does something' do
 end
 ----
 
+[#committeeexceptparameterkey]
+== Committee/ExceptParameterKey
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check if the keys of `except` are `:headers`, `:query` or `:body`.
+
+Committee raises an unclear `NoMethodError` for other keys.
+
+[#examples-committeeexceptparameterkey]
+=== Examples
+
+[source,ruby]
+----
+# bad
+assert_request_schema_confirm(except: { header: ["authorization"] })
+assert_request_schema_confirm(except: { "headers" => ["authorization"] })
+
+# good
+assert_request_schema_confirm(except: { headers: ["authorization"] })
+----
+
 [#committeeexpectedstatustype]
 == Committee/ExpectedStatusType
 
