@@ -6,11 +6,15 @@ module RuboCop
     module OptionsHash
       module_function
 
-      # Returns the options of `use Committee::Middleware::*, ...`.
-      def middleware(send_node)
-        return unless send_node.method?(:use)
+      # Index of the middleware class in the arguments of each method that adds a middleware.
+      MIDDLEWARE_ARGUMENT_INDEX = { use: 0, insert: 1, insert_before: 1, insert_after: 1, swap: 1 }.freeze
 
-        klass = send_node.first_argument
+      # Returns the options of `use Committee::Middleware::*, ...` or `insert_before(..., Committee::Middleware::*, ...)`.
+      def middleware(send_node)
+        index = MIDDLEWARE_ARGUMENT_INDEX[send_node.method_name]
+        return unless index
+
+        klass = send_node.arguments[index]
         return unless klass&.const_type? && klass.const_name.start_with?("Committee::Middleware::")
 
         options = send_node.last_argument
