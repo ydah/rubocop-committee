@@ -138,6 +138,37 @@ it 'does something' do
 end
 ----
 
+[#committeeexpectedstatustype]
+== Committee/ExpectedStatusType
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| Always
+| -
+| -
+|===
+
+Check if the expected HTTP status code is passed as an integer.
+
+Committee compares the expected status with the integer response status,
+so a symbol or a string never matches.
+
+[#examples-committeeexpectedstatustype]
+=== Examples
+
+[source,ruby]
+----
+# bad
+assert_schema_conform(:ok)
+assert_schema_conform("200")
+
+# good
+assert_schema_conform(200)
+----
+
 [#committeeignoreerrorwithouterrorhandler]
 == Committee/IgnoreErrorWithoutErrorHandler
 

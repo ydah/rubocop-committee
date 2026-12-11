@@ -1,0 +1,1 @@
+- [#25](https://github.com/ydah/rubocop-committee/pull/25) Add `Committee/ExpectedStatusType` cop to warn when the expected HTTP status code is not passed as an integer. ([@ydah])
