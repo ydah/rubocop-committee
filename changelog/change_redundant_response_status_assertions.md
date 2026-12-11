@@ -1,0 +1,1 @@
+- [#28](https://github.com/ydah/rubocop-committee/pull/28) Make `Committee/RedundantResponseStatusAssertions` detect `have_http_status` with a symbol, `eq` with `response.status` and `assert_response`, and only when the status codes match. ([@ydah])

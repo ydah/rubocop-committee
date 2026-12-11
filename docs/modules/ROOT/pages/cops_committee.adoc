@@ -441,6 +441,20 @@ it 'does something' do
   assert_schema_conform(400)
 end
 
+# bad
+it 'does something' do
+  subject
+  expect(response.status).to eq(200)
+  assert_schema_conform(200)
+end
+
+# bad
+test 'does something' do
+  get '/users'
+  assert_response :ok
+  assert_schema_conform(200)
+end
+
 # good
 it 'does something' do
   subject
