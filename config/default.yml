@@ -31,6 +31,11 @@ Committee/MultipleSchemaConform:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/OptionIgnoredWithSchema:
+  Description: Check for options that are ignored when `schema` is given.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/PreferLoadFromFile:
   Description: Prefer `Committee::Drivers.load_from_file` to load a schema in tests.
   Enabled: pending

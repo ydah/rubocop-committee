@@ -1,0 +1,1 @@
+- [#21](https://github.com/ydah/rubocop-committee/pull/21) Add `Committee/OptionIgnoredWithSchema` cop to warn when options ignored with `schema` are given. ([@ydah])

@@ -7,6 +7,7 @@
 * xref:cops_committee.adoc#committeedynamicexpectedstatus[Committee/DynamicExpectedStatus]
 * xref:cops_committee.adoc#committeememoizecommitteeoptions[Committee/MemoizeCommitteeOptions]
 * xref:cops_committee.adoc#committeemultipleschemaconform[Committee/MultipleSchemaConform]
+* xref:cops_committee.adoc#committeeoptionignoredwithschema[Committee/OptionIgnoredWithSchema]
 * xref:cops_committee.adoc#committeepreferloadfromfile[Committee/PreferLoadFromFile]
 * xref:cops_committee.adoc#committeeredundantresponsestatusassertions[Committee/RedundantResponseStatusAssertions]
 * xref:cops_committee.adoc#committeeschemaconformconsistency[Committee/SchemaConformConsistency]
