@@ -63,4 +63,94 @@ RSpec.describe RuboCop::Cop::Committee::AssertSchemaConformWithoutRequest, :conf
       end
     RUBY
   end
+
+  it "does not register an offense when a request is made in a named subject" do
+    expect_no_offenses(<<~RUBY)
+      RSpec.describe 'Users API' do
+        subject(:get_users) { get '/users' }
+
+        it 'conforms to schema' do
+          get_users
+          assert_schema_conform(200)
+        end
+      end
+    RUBY
+  end
+
+  it "does not register an offense when a request is made in a helper method" do
+    expect_no_offenses(<<~RUBY)
+      RSpec.describe 'Users API' do
+        def get_users
+          get '/users', headers: headers
+        end
+
+        it 'conforms to schema' do
+          get_users
+          assert_schema_conform(200)
+        end
+      end
+    RUBY
+  end
+
+  it "does not register an offense when a request is made with rack-test `request`" do
+    expect_no_offenses(<<~RUBY)
+      it 'conforms to schema' do
+        request '/users', method: :get
+        assert_schema_conform(200)
+      end
+    RUBY
+  end
+
+  it "registers an offense when a request is made in a before hook of a sibling context" do
+    expect_offense(<<~RUBY)
+      RSpec.describe 'Users API' do
+        context 'with a request' do
+          before { get '/users' }
+        end
+
+        context 'without a request' do
+          it 'conforms to schema' do
+            assert_schema_conform(200)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^ Call an HTTP request method before asserting schema conformance.
+          end
+        end
+      end
+    RUBY
+  end
+
+  it "registers an offense when a named subject is not called" do
+    expect_offense(<<~RUBY)
+      RSpec.describe 'Users API' do
+        subject(:get_users) { get '/users' }
+
+        it 'conforms to schema' do
+          assert_schema_conform(200)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^ Call an HTTP request method before asserting schema conformance.
+        end
+      end
+    RUBY
+  end
+
+  context "with `AdditionalRequestMethods`" do
+    let(:cop_config) { { "AdditionalRequestMethods" => ["get_users"] } }
+
+    it "does not register an offense when a configured method is called" do
+      expect_no_offenses(<<~RUBY)
+        it 'conforms to schema' do
+          get_users
+          assert_schema_conform(200)
+        end
+      RUBY
+    end
+
+    it "registers an offense when a configured method is not called" do
+      expect_offense(<<~RUBY)
+        it 'conforms to schema' do
+          get_posts
+          assert_schema_conform(200)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^ Call an HTTP request method before asserting schema conformance.
+        end
+      RUBY
+    end
+  end
 end
