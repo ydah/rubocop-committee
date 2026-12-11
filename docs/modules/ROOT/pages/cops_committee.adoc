@@ -103,6 +103,50 @@ it 'returns users' do
 end
 ----
 
+[#committeepreferloadfromfile]
+== Committee/PreferLoadFromFile
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| Always
+| -
+| -
+|===
+
+Prefer `Committee::Drivers.load_from_file` to load a schema in tests.
+
+Only `load_from_file` caches the parsed schema across examples.
+Other loaders parse the whole schema again in every example.
+
+[#examples-committeepreferloadfromfile]
+=== Examples
+
+[source,ruby]
+----
+# bad
+def committee_options
+  { schema: Committee::Drivers.load_from_yaml("docs/openapi.yaml") }
+end
+
+# bad
+def committee_options
+  { schema: Committee::Drivers.load_from_data(YAML.load_file("docs/openapi.yaml")) }
+end
+
+# good
+def committee_options
+  { schema: Committee::Drivers.load_from_file("docs/openapi.yaml") }
+end
+
+# good
+def committee_options
+  { schema_path: "docs/openapi.yaml" }
+end
+----
+
 [#committeeredundantresponsestatusassertions]
 == Committee/RedundantResponseStatusAssertions
 

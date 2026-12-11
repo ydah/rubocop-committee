@@ -21,6 +21,14 @@ Committee/MultipleSchemaConform:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/PreferLoadFromFile:
+  Description: Prefer `Committee::Drivers.load_from_file` to load a schema in tests.
+  Enabled: pending
+  Include:
+    - "**/spec/**/*"
+    - "**/test/**/*"
+  VersionAdded: "<<next>>"
+
 Committee/RedundantResponseStatusAssertions:
   Description: Check for validation of redundant response HTTP status codes.
   Enabled: pending
