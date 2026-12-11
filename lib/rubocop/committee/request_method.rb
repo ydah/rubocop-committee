@@ -8,7 +8,10 @@ module RuboCop
       def self.call?(send_node)
         return false unless send_node.receiver.nil?
 
-        METHODS.include?(send_node.method_name) || (send_node.method?(:request) && send_node.arguments?)
+        return true if METHODS.include?(send_node.method_name)
+        return send_node.arguments? if send_node.method?(:request)
+
+        send_node.method?(:process) && send_node.first_argument&.sym_type?
       end
     end
   end
