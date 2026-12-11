@@ -1,0 +1,1 @@
+- [#19](https://github.com/ydah/rubocop-committee/pull/19) Add `Committee/DynamicExpectedStatus` cop to warn when the actual response status is passed as the expected status. ([@ydah])

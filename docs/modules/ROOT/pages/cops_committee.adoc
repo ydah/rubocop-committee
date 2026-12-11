@@ -69,6 +69,41 @@ def committee_options
 end
 ----
 
+[#committeedynamicexpectedstatus]
+== Committee/DynamicExpectedStatus
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check if the actual response status is passed as the expected status.
+
+Passing the actual status always matches, so the status code is not checked.
+
+[#examples-committeedynamicexpectedstatus]
+=== Examples
+
+[source,ruby]
+----
+# bad
+it 'does something' do
+  subject
+  assert_schema_conform(response.status)
+end
+
+# good
+it 'does something' do
+  subject
+  assert_schema_conform(200)
+end
+----
+
 [#committeememoizecommitteeoptions]
 == Committee/MemoizeCommitteeOptions
 

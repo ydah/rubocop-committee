@@ -16,6 +16,11 @@ Committee/DeprecatedOldAssertBehavior:
   Enabled: pending
   VersionAdded: "<<next>>"
 
+Committee/DynamicExpectedStatus:
+  Description: Check if the actual response status is passed as the expected status.
+  Enabled: pending
+  VersionAdded: "<<next>>"
+
 Committee/MemoizeCommitteeOptions:
   Description: Check if `committee_options` returns a new hash on every call.
   Enabled: pending
