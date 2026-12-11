@@ -3,11 +3,15 @@
 module RuboCop
   module Cop
     module Committee
-      # Check if coercion is enabled without `params_key` in a Rails application.
+      # Check if coercion is enabled without the key that Rails reads in a Rails application.
       #
-      # Committee writes coerced values to `committee.params` by default,
-      # which Rails does not read. Set `params_key` to
-      # `action_dispatch.request.request_parameters` to reflect them in `params`.
+      # Committee writes coerced values to `committee.params` and `committee.query_hash` by default,
+      # which Rails does not read. Set `params_key` to `action_dispatch.request.request_parameters`
+      # for the request body, and `query_hash_key` to `action_dispatch.request.query_parameters`
+      # for the query parameters.
+      #
+      # `coerce_path_params` is not checked, because Rails overwrites `params` with the path
+      # parameters of the router.
       #
       # @example
       #   # bad
@@ -19,20 +23,34 @@ module RuboCop
       #                         schema_path: "docs/openapi.yaml", coerce_date_times: true,
       #                         params_key: "action_dispatch.request.request_parameters"
       #
+      #   # bad
+      #   config.middleware.use Committee::Middleware::RequestValidation,
+      #                         schema_path: "docs/openapi.yaml", coerce_query_params: true
+      #
+      #   # good
+      #   config.middleware.use Committee::Middleware::RequestValidation,
+      #                         schema_path: "docs/openapi.yaml", coerce_query_params: true,
+      #                         query_hash_key: "action_dispatch.request.query_parameters"
+      #
       class CoercionWithoutParamsKey < Base
-        MSG = "Set `params_key` to reflect coerced values in Rails `params`."
-        COERCION_OPTIONS = %i[coerce_date_times coerce_form_params coerce_path_params coerce_query_params].freeze
+        MSG = "Set `%<key>s` to reflect coerced values in Rails `params`."
+        KEYS = {
+          coerce_date_times: :params_key,
+          coerce_form_params: :params_key,
+          coerce_query_params: :query_hash_key
+        }.freeze
 
         def on_send(node) # rubocop:disable InternalAffairs/OnSendWithoutOnCSend
           return unless node.receiver&.send_type? && node.receiver.method?(:middleware)
 
           options = RuboCop::Committee::OptionsHash.middleware(node)
-          return unless options
-          return if RuboCop::Committee::OptionsHash.find_pair(options, :params_key)
+          return unless options && node.first_argument.const_name == "Committee::Middleware::RequestValidation"
 
-          COERCION_OPTIONS.each do |name|
+          KEYS.each do |name, key|
+            next if RuboCop::Committee::OptionsHash.find_pair(options, key)
+
             pair = RuboCop::Committee::OptionsHash.find_pair(options, name)
-            add_offense(pair) if pair&.value&.true_type?
+            add_offense(pair, message: format(MSG, key: key)) if pair&.value&.true_type?
           end
         end
       end
