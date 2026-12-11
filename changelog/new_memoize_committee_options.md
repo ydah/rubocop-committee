@@ -1,0 +1,1 @@
+- [#18](https://github.com/ydah/rubocop-committee/pull/18) Add `Committee/MemoizeCommitteeOptions` cop to warn when `committee_options` returns a new hash on every call. ([@ydah])

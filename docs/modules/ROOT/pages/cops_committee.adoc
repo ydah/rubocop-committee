@@ -69,6 +69,41 @@ def committee_options
 end
 ----
 
+[#committeememoizecommitteeoptions]
+== Committee/MemoizeCommitteeOptions
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| Always
+| -
+| -
+|===
+
+Check if `committee_options` returns a new hash on every call.
+
+Committee calls `committee_options` several times per assertion.
+Without memoization, the schema is loaded again on each call and
+values written to the returned hash are discarded.
+
+[#examples-committeememoizecommitteeoptions]
+=== Examples
+
+[source,ruby]
+----
+# bad
+def committee_options
+  { schema: Committee::Drivers.load_from_file("docs/openapi.yaml") }
+end
+
+# good
+def committee_options
+  @committee_options ||= { schema: Committee::Drivers.load_from_file("docs/openapi.yaml") }
+end
+----
+
 [#committeemultipleschemaconform]
 == Committee/MultipleSchemaConform
 
