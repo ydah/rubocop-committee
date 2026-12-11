@@ -7,15 +7,13 @@ module RuboCop
       #
       # @example
       #   # bad
-      #   before do
+      #   before(:all) do
       #     @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
-      #     @committee_options[:schema_coverage] = @schema_coverage
       #   end
       #
       #   # good
-      #   before do
+      #   before(:all) do
       #     @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
-      #     @committee_options[:schema_coverage] = @schema_coverage
       #   end
       #
       #   after(:all) do

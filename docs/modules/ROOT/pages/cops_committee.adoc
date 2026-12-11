@@ -411,6 +411,40 @@ it 'returns users' do
 end
 ----
 
+[#committeeschemacoveragelifecycle]
+== Committee/SchemaCoverageLifecycle
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check if `Committee::Test::SchemaCoverage` is created in a `before(:each)` hook.
+
+A coverage created for each example cannot aggregate the coverage of
+the whole example group, and it is not visible from `after(:all)`.
+
+[#examples-committeeschemacoveragelifecycle]
+=== Examples
+
+[source,ruby]
+----
+# bad
+before do
+  @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
+end
+
+# good
+before(:all) do
+  @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
+end
+----
+
 [#committeeunknownoption]
 == Committee/UnknownOption
 
@@ -506,15 +540,13 @@ Check for unused schema coverage setup without any report call.
 [source,ruby]
 ----
 # bad
-before do
+before(:all) do
   @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
-  @committee_options[:schema_coverage] = @schema_coverage
 end
 
 # good
-before do
+before(:all) do
   @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
-  @committee_options[:schema_coverage] = @schema_coverage
 end
 
 after(:all) do
