@@ -35,10 +35,16 @@ module RuboCop
           (send {({ivar lvar} $_) (send nil? $_)} {:report :report_flatten})
         PATTERN
 
+        # Variables passed to a method, such as a helper that reports the coverage.
+        # @!method passed_variables(node)
+        def_node_search :passed_variables, <<~PATTERN
+          (send _ !:[]= <({ivar lvar} $_) ...>)
+        PATTERN
+
         def on_block(node)
           return unless example_group?(node)
 
-          reported = reported_variables(node).to_a
+          reported = reported_variables(node).to_a + passed_variables(node).to_a
           schema_coverage_assignments(node).each do |assignment|
             add_offense(assignment) unless reported.include?(assignment.name)
           end
