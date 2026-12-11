@@ -57,4 +57,46 @@ RSpec.describe RuboCop::Cop::Committee::UnusedSchemaCoverage, :config do
       end
     RUBY
   end
+
+  it "registers an offense when a local variable is not reported" do
+    expect_offense(<<~RUBY)
+      describe "schema coverage" do
+        before do
+          schema_coverage = Committee::Test::SchemaCoverage.new(openapi_schema)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Call `report` or `report_flatten` when schema coverage is set up.
+          @committee_options[:schema_coverage] = schema_coverage
+        end
+      end
+    RUBY
+  end
+
+  it "does not register an offense when a local variable is reported" do
+    expect_no_offenses(<<~RUBY)
+      describe "schema coverage" do
+        before do
+          schema_coverage = Committee::Test::SchemaCoverage.new(openapi_schema)
+          @committee_options[:schema_coverage] = schema_coverage
+        end
+
+        after do
+          coverage_report = schema_coverage.report
+        end
+      end
+    RUBY
+  end
+
+  it "registers an offense when an instance variable with another name is not reported" do
+    expect_offense(<<~RUBY)
+      describe "schema coverage" do
+        before(:all) do
+          @coverage = Committee::Test::SchemaCoverage.new(schema)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Call `report` or `report_flatten` when schema coverage is set up.
+        end
+
+        after(:all) do
+          @schema_coverage.report
+        end
+      end
+    RUBY
+  end
 end
