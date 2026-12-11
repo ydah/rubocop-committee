@@ -3,6 +3,7 @@
 === Department xref:cops_committee.adoc[Committee]
 
 * xref:cops_committee.adoc#committeeassertschemaconformwithoutrequest[Committee/AssertSchemaConformWithoutRequest]
+* xref:cops_committee.adoc#committeecoercionwithoutparamskey[Committee/CoercionWithoutParamsKey]
 * xref:cops_committee.adoc#committeedeprecatedoldassertbehavior[Committee/DeprecatedOldAssertBehavior]
 * xref:cops_committee.adoc#committeedynamicexpectedstatus[Committee/DynamicExpectedStatus]
 * xref:cops_committee.adoc#committeeignoreerrorwithouterrorhandler[Committee/IgnoreErrorWithoutErrorHandler]

@@ -38,6 +38,40 @@ it 'conforms to schema' do
 end
 ----
 
+[#committeecoercionwithoutparamskey]
+== Committee/CoercionWithoutParamsKey
+
+|===
+| Enabled by default | Safe | Supports autocorrection | Version Added | Version Changed
+
+| Enabled
+| Yes
+| No
+| -
+| -
+|===
+
+Check if coercion is enabled without `params_key` in a Rails application.
+
+Committee writes coerced values to `committee.params` by default,
+which Rails does not read. Set `params_key` to
+`action_dispatch.request.request_parameters` to reflect them in `params`.
+
+[#examples-committeecoercionwithoutparamskey]
+=== Examples
+
+[source,ruby]
+----
+# bad
+config.middleware.use Committee::Middleware::RequestValidation,
+                      schema_path: "docs/openapi.yaml", coerce_date_times: true
+
+# good
+config.middleware.use Committee::Middleware::RequestValidation,
+                      schema_path: "docs/openapi.yaml", coerce_date_times: true,
+                      params_key: "action_dispatch.request.request_parameters"
+----
+
 [#committeedeprecatedoldassertbehavior]
 == Committee/DeprecatedOldAssertBehavior
 
