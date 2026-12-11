@@ -4,7 +4,7 @@ module RuboCop
   module Cop
     module Committee
       # Prefer `assert_schema_conform` when request and response schema confirmations
-      # are both asserted in the same example.
+      # are both asserted for the same HTTP request.
       #
       # `assert_request_schema_confirm` with arguments such as `except:` is allowed
       # in the `combined` style, because `assert_schema_conform` does not accept them.
@@ -68,8 +68,8 @@ module RuboCop
 
         private
 
-        def offense?(node, example_block)
-          return request_or_response?(node) && request_and_response_in?(example_block) if style == :combined
+        def offense?(node, _example_block)
+          return request_or_response?(node) && request_and_response_in?(node) if style == :combined
           return schema_conform?(node) if style == :separate
 
           false
@@ -100,11 +100,15 @@ module RuboCop
           EXAMPLE_METHODS.include?(send_node.method_name)
         end
 
-        def request_and_response_in?(example_block)
+        # Looks only at the statements of the same HTTP request.
+        def request_and_response_in?(node)
           has_request = false
           has_response = false
 
-          example_block.each_descendant(:send).each do |send_node|
+          send_nodes = RuboCop::Committee::RequestSegment.statements(node).flat_map do |statement|
+            statement.each_node(:send).to_a
+          end
+          send_nodes.each do |send_node|
             next unless send_node.receiver.nil?
 
             has_request ||= send_node.method?(REQUEST_METHOD) && !send_node.arguments?

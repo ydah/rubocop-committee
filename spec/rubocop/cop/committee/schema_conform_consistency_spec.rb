@@ -43,6 +43,17 @@ RSpec.describe RuboCop::Cop::Committee::SchemaConformConsistency, :config do
         end
       RUBY
     end
+
+    it "does not register an offense when the confirmations belong to different requests" do
+      expect_no_offenses(<<~RUBY)
+        it 'creates a user' do
+          get '/a'
+          assert_request_schema_confirm
+          post '/b'
+          assert_response_schema_confirm(201)
+        end
+      RUBY
+    end
   end
 
   context "when EnforcedStyle is separate" do
