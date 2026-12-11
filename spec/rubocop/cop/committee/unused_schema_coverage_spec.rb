@@ -99,4 +99,33 @@ RSpec.describe RuboCop::Cop::Committee::UnusedSchemaCoverage, :config do
       end
     RUBY
   end
+
+  it "does not register an offense when schema coverage is passed to a helper" do
+    expect_no_offenses(<<~RUBY)
+      describe "schema coverage" do
+        before(:all) do
+          @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
+        end
+
+        after(:all) do
+          Reporter.write(@schema_coverage)
+        end
+      end
+    RUBY
+  end
+
+  it "registers an offense when schema coverage is only passed in a hash" do
+    expect_offense(<<~RUBY)
+      describe "schema coverage" do
+        before(:all) do
+          @schema_coverage = Committee::Test::SchemaCoverage.new(schema)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Call `report` or `report_flatten` when schema coverage is set up.
+        end
+
+        def committee_options
+          { schema_coverage: @schema_coverage }
+        end
+      end
+    RUBY
+  end
 end
