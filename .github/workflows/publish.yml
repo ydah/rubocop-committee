@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bundle exec rake create_release_notes
-          gh release create $(git tag --points-at @) \
+          gh release create "$(git tag --points-at @)" \
             --title "RuboCop Committee $(git tag --points-at @)" \
             --notes-file relnotes.md
       - name: Replace version in Antora config
