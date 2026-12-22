@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>rubocop-committee — API contract handshake</title>
+  <path fill="#3685C4" d="M5 34 20 17 47 31 85 62 69 83 36 74Z"/>
+  <path fill="#18AC97" d="M95 34 78 16 55 26 33 46Q36 58 49 51L59 45 80 63Z"/>
+  <path stroke="#D3ECFA" stroke-width="4" fill="none" d="M44 61 58 74M54 55 71 70"/>
+  <path stroke="#25506F" stroke-width="6" fill="none" d="M7 34 21 19M79 18 93 33"/>
+</svg>

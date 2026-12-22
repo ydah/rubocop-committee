@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | rubocop-committee</title>
+  <meta name="description" content="Use RuboCop to check Committee configuration and spot redundant options.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">rubocop-committee</a>
+    <a href="https://github.com/ydah/rubocop-committee">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a class="sub" href="#usage-1">RuboCop configuration file</a>
+<a class="sub" href="#usage-2">Command line</a>
+<a class="sub" href="#usage-3">Rake task</a>
+<a href="#documentation">Documentation</a>
+<a href="#the-cops">The Cops</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/rubocop-committee#readme">rubocop-committee README on main</a>. Check the <a href="https://rubygems.org/gems/rubocop-committee">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<p>You need to tell RuboCop to load the Committee extension. There are two
+ways to do this:</p>
+<h3 id="usage-1">RuboCop configuration file</h3>
+<p>Put this into your <code>.rubocop.yml</code>.</p>
+<pre><code class="language-yaml">plugins: rubocop-committee
+</code></pre>
+<p>Alternatively, use the following array notation when specifying multiple extensions.</p>
+<pre><code class="language-yaml">plugins:
+  - rubocop-other-extension
+  - rubocop-committee
+</code></pre>
+<p>Now you can run <code>rubocop</code> and it will automatically load the RuboCop Committee
+cops together with the standard cops.</p>
+<blockquote>
+<p><strong>Note</strong>
+The plugin system is supported in RuboCop 1.72+. In earlier versions, use <code>require</code> instead of <code>plugins</code>.</p>
+</blockquote>
+<h3 id="usage-2">Command line</h3>
+<pre><code class="language-bash">rubocop --plugin rubocop-committee
+</code></pre>
+<h3 id="usage-3">Rake task</h3>
+<pre><code class="language-ruby">RuboCop::RakeTask.new do |task|
+  task.plugins &lt;&lt; 'rubocop-committee'
+end
+</code></pre>
+<h2 id="documentation">Documentation</h2>
+<p>You can read more about RuboCop Committee in its <a href="https://ydah.github.io/rubocop.docs/rubocop-committee/">official manual</a>.</p>
+<h2 id="the-cops">The Cops</h2>
+<p>All cops are located under
+<a href="https://github.com/ydah/rubocop-committee/blob/main/lib/rubocop/cop/committee"><code>lib/rubocop/cop/committee</code></a>, and contain
+examples/documentation.</p>
+<p>In your <code>.rubocop.yml</code>, you may treat the Committee cops just like any other
+cop. For example:</p>
+<pre><code class="language-yaml">Committee/RedundantResponseStatusAssertions:
+  Exclude:
+    - spec/my_poorly_named_spec_file.rb
+</code></pre>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rubocop-committee">RubyGems</a>
+  <a href="https://github.com/ydah/rubocop-committee#readme">README</a>
+  <a href="https://github.com/ydah/rubocop-committee/issues">Issues</a>
+</footer>
+</body>
+</html>

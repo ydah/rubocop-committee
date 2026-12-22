@@ -1,4 +1,17 @@
-# RuboCop Committee [![Gem Version](https://badge.fury.io/rb/rubocop-committee.svg)](https://badge.fury.io/rb/rubocop-committee) [![CI](https://github.com/ydah/rubocop-committee/actions/workflows/ci.yml/badge.svg)](https://github.com/ydah/rubocop-committee/actions/workflows/ci.yml)
+<h1 align="center">
+  <a href="https://ydah.github.io/rubocop-committee/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  rubocop-committee
+</h1>
+
+<p align="center">
+  <a href="https://rubygems.org/gems/rubocop-committee"><img src="https://img.shields.io/gem/v/rubocop-committee?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
+  <a href="rubocop-committee.gemspec"><img src="https://img.shields.io/badge/Ruby-2.7%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 2.7.0"></a>
+  <a href="https://github.com/ydah/rubocop-committee/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rubocop-committee/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
+</p>
+
+<p align="center">
+  <a href="https://ydah.github.io/rubocop-committee/">Website</a> · <a href="https://ydah.github.io/rubocop-committee/reference/">Reference Guide</a> · <a href="#installation">Installation</a> · <a href="#usage">Usage</a>
+</p>
 
 [Committee](https://github.com/interagent/committee)-specific analysis for your projects, as an extension to
 [RuboCop](https://github.com/rubocop/rubocop).
